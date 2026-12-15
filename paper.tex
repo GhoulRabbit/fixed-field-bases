@@ -1,0 +1,622 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
+\usepackage{microtype,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\B}{\mathsf{B}}
+\newcommand{\WB}{\mathsf{WB}}
+\newcommand{\FB}{\mathsf{B}_{\mathrm{fil}}}
+\newcommand{\MC}{\mathsf{MC}}
+\newcommand{\AC}{\mathsf{AC}}
+\newcommand{\ZF}{\mathsf{ZF}^{-}}
+\newcommand{\ZFA}{\mathsf{ZFA}^{-}}
+\newcommand{\tup}{K^{<\omega}}
+\newcommand{\Lab}{\mathcal L}
+\newcommand{\Fam}{\mathcal C}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\fin}{\operatorname{Fin}}
+\newcommand{\id}{\operatorname{id}}
+\hypersetup{pdftitle={Bases over a fixed field under multiple choice},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Bases over a fixed field under multiple choice\par}
+\vspace{5pt}{\large Zirun Nie\par}
+Qiuzhen College, Tsinghua University\par
+15 December 2026 \quad Version 1.0
+\end{center}
+
+\noindent\textbf{Abstract.}
+Work without Foundation, allowing atoms, and assume multiple choice. Fix a field $K$. If every $K$-space that is an increasing union of a sequence of finite-dimensional subspaces has a basis, then every $K$-space has a well-orderable basis. These conditions hold precisely when every set embeds in the product of an ordinal and the set of finite tuples from $K$. For well-orderable $K$ they are equivalent to choice. The key estimate concerns the orbit of a finite record of a basis and a linear form. Each time the basis spans an earlier stage and then contributes a new vector, the number of distinct records at least doubles. This doubling bound is sharp in every characteristic. We also classify the possible stabilizers of a record of codimension $c$ in terms of their subgroup indices. The order bound $c+1$ is attained for some record exactly when $(c+1)1_K\ne0$. In pure set theory without Foundation, bases over one field can coexist with failure of choice for pairs. With Aczel's Anti-Foundation Axiom, bases over any one field imply choice even without assuming multiple choice.
+
+\section{How small a space can detect failure of choice?}
+
+Suppose we are given a sequence of disjoint pairs $A_n$. Over the rationals let $W_n$ be the line of vectors on $A_n$ whose coordinates sum to zero. A swap of the two points acts by $-1$. If a basis of $\bigoplus_n W_n$ were preserved as a set by all the swaps, any one of its vectors would have a finite orbit. Summing this orbit would give a nonzero vector fixed by every swap, an impossibility.
+
+An arbitrary basis has no obligation to respect a single swap. Moreover, in characteristic two every swap in the example fixes the entire space. We address both difficulties by keeping track of the finite permutations that survive after recording information with values in the scalar field. Whenever sufficiently many permutations survive, we construct a space on which a basis gives strictly more information. All the spaces used for this purpose have a countable filtration by finite-dimensional subspaces.
+
+Write $\ZF$ for Zermelo--Fraenkel set theory with Foundation omitted, and $\ZFA$ for its version with atoms. Our arguments work in both theories. The axiom of multiple choice, $\MC$, says that for every family of nonempty sets one may select a nonempty finite subset of each member. Equivalently, every set admits a partition into finite sets indexed by an ordinal \cite{levy}. Indeed, apply multiple choice to all nonempty subsets of a set $X$ and successively remove the selected finite set from the remainder. This procedure stops before the Hartogs number of $\mathcal P(X)$. Conversely, partition the union of a family and intersect each member with the first block it meets.
+
+For a field $K$, write $\B(K)$ for the assertion that every $K$-vector space has a Hamel basis, and $\WB(K)$ for the assertion that each has a well-orderable basis. Write $\FB(K)$ for the restriction of $\B(K)$ to spaces $V$ admitting a sequence
+\[
+ V_0\subseteq V_1\subseteq\cdots,\qquad
+ \dim_K V_n<\omega,\qquad V=\bigcup_{n<\omega} V_n .
+\]
+Even over a finite field the existence of such a sequence gives us no simultaneous enumeration of its terms.
+
+\begin{theorem}\label{main}
+Assume $\MC$. For each field $K$ the following are equivalent.
+\begin{enumerate}
+\item $\FB(K)$.
+\item $\B(K)$.
+\item $\WB(K)$.
+\item For every set $X$ there is an ordinal $\delta$ and an injection
+\[
+                         X\longrightarrow\delta\times\tup .
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{wo}
+For every well-orderable field $K$, including each finite field and $\mathbb Q$,
+\[
+                    \AC\quad\Longleftrightarrow\quad \MC+\FB(K)
+\]
+over either base theory.
+\end{corollary}
+
+Indeed, the product in (4) is well-orderable for such a field. By contrast, there is a model of pure $\ZF+\MC+\neg\AC$ with a field satisfying (3) in each characteristic (Section~\ref{pure}). For a finite field the test in (1) can be stated entirely in terms of spaces that are countable unions of finite sets. Given such a union, take spans of its finite initial unions.
+
+\subsection{The fixed-field question}
+
+Blass \cite[Theorem~2]{blass} deduced multiple choice from the existence of bases by varying the field. On p.~33 he asked how much of this implication survives if one prescribes the scalars, giving the rationals as an example. Fernandes, Mezabarba and Rodrigues \cite{fmr} showed that even without Foundation the existence of bases over all fields of characteristic zero implies choice. Their proof after the multiple choice step uses bases over a family of intermediate fields. The change of fields matters when the hypothesis concerns one prescribed field, as in Morillon's Question~1 \cite{mor} and Tran's Problem~6.1 \cite{ty}.
+
+Guo \cite{guo} and Cançado \cite{can} gave proofs that $\B(K)$ implies choice for every field in ordinary pure $\mathsf{ZF}$. Guo's proof uses Foundation at the passage from power sets of ordinals to arbitrary sets. His Proposition~5.1 gives a field in the second Fraenkel model with atoms for which $\WB(K)$ holds while choice for pairs fails. He leaves the case of pure set theory without Foundation separate. The counterexample in Section~\ref{pure} carries this phenomenon to that theory, with a field that is itself not well-orderable. The answer changes if one replaces Foundation by Aczel's Anti-Foundation Axiom. We prove in Section~\ref{relative} that this alternative also suffices for the implication from $\B(K)$ to choice. For the specific fields $\mathbb Q$ and $\mathbb F_2$, the remaining question without Foundation is whether one can derive $\MC$ from the corresponding basis assertion alone. We leave that step open.
+
+The main implication of Theorem~\ref{main} is (1) to (4). It uses multiple choice twice. First, it arranges the given set in finite blocks. Second, it provides a finite list of possible witnesses for each of a set of auxiliary spaces. As in \cite{fmr}, retaining a finite list obviates the need to select one basis at each step of a recursion. A list of size $d$ can accommodate at most $d$ translates of any one record if the list is invariant. Theorem~\ref{growth} forces at least $2^k$ translates after $k$ successive tests. Thus a single sequence of finite stages suffices, however many blocks the original set has.
+
+\section{Finite sets of scalars and well-orderable bases}\label{finite}
+
+We use two elementary facts about the field. Both are uniform, including when $K$ admits no linear order. Write $\fin(Y)$ for the set of finite subsets of $Y$.
+
+\begin{lemma}\label{code}
+Finite sets of finite tuples in $K$ can be coded injectively by finite tuples in $K$. The same holds for a fixed finite number of iterations of finite sets and finite lists.
+\end{lemma}
+\begin{proof}
+For a finite $S\subseteq K^m$ use the coefficients of
+\[
+       \prod_{a\in S}\left(Z-\sum_{j<m} a_j X_j\right).
+\]
+Unique factorization determines $S$, since the factors are monic in $Z$. Record the coefficients in a fixed monomial order through degree $|S|$. Record $m$ and $|S|$ as natural numbers. For variable tuple lengths, separate the finitely many lengths and use the construction in increasing order of length. Lengths and delimiters can be recorded by strings of zeros followed by a one, so the characteristic causes no identifications. Iteration gives the last assertion.
+\end{proof}
+
+\Needspace{6\baselineskip}
+\begin{lemma}\label{interp}
+Let $D$ be finite with a given injection into $\tup$. There is a specified ordered basis of the free space $K^{(D)}$ determined by that injection.
+\end{lemma}
+\begin{proof}
+Separate the labels by length. In one length $m$, identify the labels with $S\subseteq K^m$. Restrict the monomials in $m$ variables to $S$ in order of degree and then lexicographically within each degree. Retain a restriction each time it enlarges the span. For each $a\in S$ the indicator of $a$ is the restriction of
+\[
+             \prod_{b\in S\setminus\{a\}}
+             \frac{X_{j(b)}-b_{j(b)}}{a_{j(b)}-b_{j(b)}} ,
+       \qquad j(b)=\min\{j:a_j\ne b_j\}.
+\]
+Thus the ordered list spans $K^S$. Concatenate over the lengths. This is the interpolation argument of \cite[Lemma~3.1]{guo}.
+\end{proof}
+
+Assume (4) and $\MC$. For a space $V$, take the injection of (4) on its underlying set and a partition into ordinally indexed finite blocks. Refine each block by the ordinal coordinate of the injection, in increasing order. Each resulting finite set $D$ now carries distinct labels in $\tup$. Map the basis of Lemma~\ref{interp} into $V$ by sending the free generator at $v$ to $v$. The resulting finite lists, concatenated in block order, span $V$. Retaining a vector whenever it lies outside the span of its predecessors gives a well-ordered basis. This proves (4) to (3), and (3) to (2) to (1) is immediate.
+
+Conversely, a well-ordered basis of $K^{(X)}$ gives an injection as in (4) by recording the finite ordered supports and coefficient lists of the unit vectors. In fact, $\WB(K)$ already implies $\MC$ over the base theories. Every surjection of vector spaces splits by taking a well-ordered basis of the domain and scanning its images for a basis of the codomain. Apply this to the map from the free space on a disjoint union of nonempty sets to the free space on the index set. The support of a lift of each unit vector meets the corresponding set in a finite nonempty subset.
+
+\section{Permutations visible on finitely many blocks}\label{local}
+
+Fix a partition $X=\bigsqcup_{i<\delta} A_i$ into nonempty finite blocks. Throughout, the finite subsets of $\delta$ carry the well-order by size and then by their increasing enumerations. Put $m_i=|A_i|$, regarding $m_i$ as a finite ordinal. For a finite $F\subseteq\delta$ let
+\[
+ T_F=\prod_{i\in F}\operatorname{Bij}(m_i,A_i),\qquad
+ P_F=\prod_{i\in F}\Sym(A_i),\qquad
+ Q_F=\prod_{i\in F}\Sym(m_i).
+\]
+An element $t\in T_F$ enumerates the blocks in $F$. The left action of $P_F$ and the right action of $Q_F$ on $T_F$ commute. Each is free and transitive. There is a specified ordering of $Q_F$, obtained by listing the images of the finitely many positions in order. There is no need to select an element of each $T_F$.
+
+A label on $F$ is a map $\ell:T_F\to\tup$. Let $\Lab$ be a well-ordered list of labels, possibly on different finite sets of indices. For a finite $E$ define $D_E$ to be the subgroup of $P_E$ preserving all labels on subsets of $E$. Thus $g\in D_E$ if
+\[
+          \ell((g|_F)t)=\ell(t)
+          \quad(F\subseteq E,\ \ell\in\Lab\text{ on }F,\ t\in T_F).
+\]
+The permutations of $F$ that interest us must admit extensions respecting any prescribed finite collection of blocks. Put
+\[
+          G_F=G_F(\Lab)=
+             \bigcap_{\substack{E\supseteq F\\E\text{ finite}}}
+                       \res_F D_E .
+\]
+This definition avoids an inverse limit of sets of choices.
+
+\begin{lemma}\label{proj}
+For each $F$ the intersection defining $G_F$ is attained at one finite $E$. If $F\subseteq F'$ then $\res_F G_{F'}=G_F$.
+\end{lemma}
+\begin{proof}
+The projected subgroups are directed downwards by taking unions of index sets. A member of smallest order is contained in every other member. For surjectivity take a finite $E$ containing $F'$ and witnesses for attainment for both $F$ and $F'$. Then $G_F$ and $G_{F'}$ are the corresponding projections of the same $D_E$.
+\end{proof}
+
+\begin{lemma}\label{bounded}
+If the orders $|G_F(\Lab)|$ are bounded by a natural number, then $X$ embeds in $\delta\times\tup$.
+\end{lemma}
+\begin{proof}
+Choose $F_*$ attaining the largest order. For every $E\supseteq F_*$, restriction from $G_E$ to $G_{F_*}$ is an isomorphism by Lemma~\ref{proj}. Fix one $t_*\in T_{F_*}$ and append a label marking this one enumeration. Every new group on a superset of $F_*$ is trivial, since its restriction fixes $t_*$. All the new groups are therefore trivial.
+
+Fix $i<\delta$. Take the least finite $E$ containing $i$ such that $D_E$ for the enlarged list fixes $A_i$ pointwise. It exists by Lemma~\ref{proj}. Finitely many of the labels on subsets of $E$ already suffice, since $P_E$ is finite. Use the first such finite sublist in the order by length and then by indices. For $t\in T_E$ record the table
+\[
+       M(t)=\bigl(\ell((tq)|_F)\bigr)_{\ell,\ q\in Q_E},
+\]
+where $\ell$ runs through this sublist and $F$ is its domain of indices. If $M(t)=M(s)$, the unique $g\in P_E$ with $s=gt$ preserves every label of the sublist. Indeed, $tq$ runs through all enumerations of $E$, and each enumeration on a subfamily extends to $E$. Thus $g$ fixes $A_i$ pointwise.
+
+For $x\in A_i$ use the finite nonempty set
+\[
+                      \{(t_i^{-1}(x),M(t)):t\in T_E\}.
+\]
+The sets for distinct $x$ in the same block are disjoint by the preceding observation. Code them by Lemma~\ref{code} and prepend the ordinal $i$ as a separate coordinate. Every choice after $t_*$ was specified uniformly in $i$.
+\end{proof}
+
+The use of a table indexed by \emph{all} $q$ is important. Agreement of a label at two particular enumerations need not imply that the permutation carrying one to the other preserves the label elsewhere.
+
+\section{A countable test for unbounded symmetry}\label{test}
+
+Suppose now that the orders $|G_F|$ are unbounded. Starting with $F_0=\varnothing$, take $F_n$ to be the least finite superset of $F_{n-1}$ on which the order strictly increases. Such a superset exists by Lemma~\ref{proj}. Abbreviate
+\[
+       G_n=G_{F_n},\quad T_n=T_{F_n},\quad
+       N_n=\ker(G_n\longrightarrow G_{n-1})\qquad(n\ge 1).
+\]
+Each $N_n$ is nontrivial. We describe two spaces determined by this sequence.
+
+\subsection{Two spaces and their finite stages}
+
+For a finite set $D$, let $K^{(D)}$ have its usual basis $(e_t)_{t\in D}$ and write $\epsilon_D$ for the sum of the coordinates. Inside $K^{(T_n)}$ take
+\[
+    W_n=\bigoplus_{D\in T_n/N_n}\ker\epsilon_D,\qquad
+    V_n=\bigoplus_{j=1}^{n} W_j,\qquad
+    V=\bigcup_n V_n ,
+\]
+where $T_n/N_n$ denotes the set of $N_n$-orbits. The subspace $W_n$ is $G_n$-invariant by normality and nonzero by freeness. If $|N_n|$ is nonzero in $K$, then
+\begin{equation}\label{noinv}
+                          W_n^{N_n}=0 .
+\end{equation}
+Indeed, an invariant vector is constant on each orbit, which has $|N_n|$ elements, and its sum there must vanish. Earlier summands carry the action through the restriction homomorphisms.
+
+In positive characteristic, \eqref{noinv} may fail at every stage. On the same finite sets take
+\[
+             U_n=\bigoplus_{j=1}^n K^{(T_j)},\qquad
+             U=\bigcup_n U_n .
+\]
+Call a functional $f:U\to K$ normalized if
+\begin{equation}\label{norm}
+             \sum_{t\in D} f(e_{j,t})=1
+             \quad (j\ge1,\ D\in T_j/N_j).
+\end{equation}
+Here $e_{j,t}$ is the unit vector at $t$ in the $j$th summand. If $f$ is invariant under $N_j$ on that summand then the terms in each sum agree, so $|N_j|$ is nonzero in $K$. Thus, at a stage where \eqref{noinv} might fail, the functional itself detects a permutation.
+
+\Needspace{6\baselineskip}
+\begin{lemma}\label{functionals}
+Under $\FB(K)$ the space $V$ has a basis and $U$ has a normalized functional.
+\end{lemma}
+\begin{proof}
+Each $V_n$ and $U_n$ is finite-dimensional. For the functional, the vectors
+$d_{j,D}=\sum_{t\in D}e_{j,t}$ are independent because their supports are disjoint. On their span take the functional sending each of them to $1$, with kernel $L$. In $U/L$ all the $d_{j,D}$ have the same nonzero image. This quotient is filtered by the images of the $U_n$, so it has a basis. Some coordinate of the common image is nonzero. Normalize that coordinate to take value $1$ there and pull it back to $U$.
+\end{proof}
+
+In particular, the use of a linear form here requires only a basis of a filtered quotient. The extension argument is the familiar one for linear forms, as in \cite{mor,guo}.
+
+\subsection{The orbit of a finite record}\label{records}
+
+A basis $B$ of $V$ can be badly placed relative to the filtration. Very few of its vectors need lie in $V_r$, even if $\dim V_r$ is large. We therefore use two later stages. At the first, enough vectors have appeared to span $V_r$. At the second, one more vector has appeared. We show that each such passage at least doubles the number of possible records.
+
+The estimate works with finite data alone. Put $V_0=U_0=0$. Fix $n$ and a finite independent set $B_n\subseteq V_n$. Let $f:U_n\to K$ be linear and satisfy \eqref{norm} through level $n$. For $i\le n$ put
+\[
+      B_i=B_n\cap V_i,\qquad R_i=(B_i,f|_{U_i}).
+\]
+The group $G_n$ acts on every $R_i$ by restriction, using the dual action on the functional. Restricting a translated record gives the translate of the restriction.
+
+\begin{theorem}\label{growth}
+Suppose that $k\ge1$,
+\[
+      0\le r_0,\qquad r_{i-1}\le s_i<r_i \quad(1\le i\le k),\qquad r_k=n,
+\]
+and that for $1\le i\le k$,
+\[
+        V_{r_{i-1}}\subseteq\spn_K B_{s_i},
+        \qquad B_{s_i}\subsetneq B_{r_i}.
+\]
+Then $|G_n R_n|\ge 2^k$. The bound is sharp over every field.
+\end{theorem}
+\begin{proof}
+Fix three successive cuts $r=r_{i-1}$, $s=s_i$, $m=r_i$. Let $H$ be the kernel of $G_n\to G_r$. We claim that some $h\in H$ moves $R_m$.
+
+Otherwise $H$ preserves $B_m$ and hence also $B_s$, by invariance of $V_s$. In particular it fixes
+\[
+                    x=\sum_{b\in B_m\setminus B_s} b .
+\]
+This vector lies outside $V_r$. Indeed, a representation of $x$ by elements of $B_s$ would give a dependence in $B_m$ with coefficient $1$ at each new element. The set of new elements is nonempty.
+
+Now fix $r<j\le m$ and an $N_j$-orbit $D$ on $T_j$. Every element of $N_j$ lifts to an element of $G_n$ by Lemma~\ref{proj}, and any lift belongs to $H$. Thus both $x_{j,t}$ and $w_{j,t}=f(e_{j,t})$ are constant as $t$ runs over $D$. For $t\in D$ we get
+\[
+  x_{j,t}
+    =x_{j,t}\sum_{u\in D} w_{j,u}
+    =\sum_{u\in D}x_{j,u}w_{j,t}
+    =0.
+\]
+Here we used normalization in the first equality and the defining equations of $W_j$ in the last. No division by $|D|$ is involved. All components of $x$ beyond $r$ vanish, contradicting $x\notin V_r$.
+
+For each distinct translate of $R_r$ choose one representative $p\in G_n$. The two translates $pR_m$ and $phR_m$ are distinct and both restrict to $pR_r$. Different representatives in our list give disjoint pairs. Hence
+\[
+                    |G_nR_m|\ge 2|G_nR_r|.
+\]
+Iteration gives the bound.
+
+For sharpness, take $A_i=\{(i,0),(i,1)\}$ for $i<\omega$ and start with no labels. Enumerating the first $j$ pairs amounts to specifying a binary string of length $j$. The group $G_j$ flips the bits independently, and the $N_j$-orbits are the pairs of strings $a0,a1$. Take the differences $e_{j,a0}-e_{j,a1}$ for all such pairs at every level through $n$. Give their two unit vectors weights $1,0$, respectively. These differences form a basis at each initial stage, including in characteristic two, and the weights are normalized. We can take $r_i=i$, $s_i=i-1$ and $k=n$. Since $|G_n|=2^n$, equality holds.
+\end{proof}
+
+\begin{corollary}\label{obstruction}
+Let $\Fam$ be a nonempty finite set of pairs $(B,f)$ consisting of a basis of $V$ and a normalized functional on $U$. For some $n$ the group $G_n$ fails to preserve the set
+\[
+        \Fam_n=\{(B\cap V_n,f|_{U_n}):(B,f)\in\Fam\}.
+\]
+\end{corollary}
+\begin{proof}
+Fix one pair in $\Fam$ and write $B_i=B\cap V_i$. Given $r$, a finite spanning set of $V_r$ uses only finitely many vectors from $B$ in its expansions. Hence $V_r\subseteq\spn_K B_s$ for some $s\ge r$. Some $m>s$ has $B_m\ne B_s$, since otherwise $B$ would be contained in $V_s$ and could not span the nonzero summand $W_{s+1}$. Starting at $r_0=0$, repeat these two steps a finite number $k$ of times, with $2^k>|\Fam|$. Theorem~\ref{growth} gives more distinct translates of the chosen record at $n=r_k$ than there are members of $\Fam_n$.
+\end{proof}
+
+\subsection{Which groups can fix a record?}
+
+The preceding estimate uses the stages at which the vectors first appear. Suppose we know only the codimension of their span at the last stage. For a fixed field, even this determines exactly which groups occur as stabilizers as the finite system varies.
+
+Let $H$ be a finite group of order $h$. Write $M(H)$ for the additive submonoid of the nonnegative integers generated by
+\[
+                 h,\qquad h-[H:L]\quad(L\le H).
+\]
+For example, if $h$ is prime then $M(H)$ is generated by $h$ and $h-1$.
+
+\begin{theorem}\label{defect}
+Fix $K$, a finite group $H$ and a nonnegative integer $c$. Consider the records $R_n=(B_n,f)$ of Section~\ref{records} with $n\ge1$, $B_n$ independent in $V_n$ and $f$ normalized through level $n$. Impose no condition on intermediate cuts. There is such a record with
+\[
+     \Stab_{G_n}(R_n)\cong H,\qquad
+     \dim_K V_n-|B_n|=c
+\]
+if and only if $h$ is nonzero in $K$ and
+\[
+                         c\in h-1+M(H).
+\]
+Every admissible pair occurs at the first block of a full witness, with $B_1$ nonempty. In particular,
+\[
+                 |G_nR_n|\ge\frac{|G_n|}{c+1}.
+\]
+For fixed $K$ and $c$, equality occurs in some finite system if and only if $(c+1)1_K\ne0$. When $c=0$, every such record has trivial stabilizer.
+\end{theorem}
+
+\begin{proof}
+Identify $H$ with the stabilizer of a given record. Let $g_i=|G_i|$, let $H_i$ be the image of $H$ in $G_i$, and put $h_i=|H_i|$. Thus $h_0=g_0=1$. The subgroup $H_i\cap N_i$ acts freely inside each $N_i$-orbit on $T_i$. The weights of $f$ are constant on its orbits. Their sum on an $N_i$-orbit is $1$, so $|H_i\cap N_i|=h_i/h_{i-1}$ is nonzero in $K$. Multiplication over $i$ gives the assertion about $h$.
+
+Put $a_i=[P_{F_i}:G_i]$. Restriction maps $P_{F_{i+1}}$ onto $P_{F_i}$ and $G_{i+1}$ onto $G_i$. The induced surjection of coset spaces gives $a_{i+1}\ge a_i$. The $G_i$-set $T_i$ is a disjoint union of $a_i$ free transitive orbits. On passing to $T_i/N_i$ we get $a_i$ free transitive $G_{i-1}$-orbits. Consequently
+\[
+ \dim W_i=a_i(g_i-g_{i-1}),\qquad
+ \dim W_i^H=a_i\left(\frac{g_i}{h_i}-\frac{g_{i-1}}{h_{i-1}}\right).
+\]
+Indeed, the map summing coordinates on each $N_i$-orbit has kernel $W_i$ and has the $H$-equivariant section
+\[
+           (y_D)_D\longmapsto \bigl(f(e_{i,t})\, y_{N_it}\bigr)_{t\in T_i}
+\]
+by normalization and invariance of the weights. Hence dimensions still subtract after taking fixed vectors. The fixed vectors in a permutation space are precisely the functions constant on each $H$-orbit, giving the displayed counts.
+
+Summing and subtracting gives
+\[
+ \dim V_n-h\dim V_n^H
+   = a_1(h-1)+\sum_{i=1}^{n-1}
+       (a_{i+1}-a_i)\frac{g_i}{h_i}(h-h_i).
+\]
+Every $h_i$ is the index of a kernel in $H$. Thus the right side lies in $h-1+M(H)$. If $b$ is the number of $H$-orbits in $B_n$, the sums over these orbits are $b$ independent fixed vectors, since they use disjoint nonempty subsets of an independent set. Hence
+\[
+ h\dim V_n^H-|B_n|
+  =h(\dim V_n^H-b)+\sum_{O\in B_n/H}(h-|O|)
+  \ \in\ M(H).
+\]
+Adding proves necessity.
+
+For sufficiency, write
+\[
+                  c=h-1+u h+\sum_{i=1}^v(h-[H:L_i])
+\]
+with $u,v\ge0$ and $L_i\le H$. Take one block of size $m\ge3$ with no labels. Choose $m$ large enough that $G=\Sym(m)$ contains $H$ by its regular action and $[G:H]>1+u+v$. Fix an enumeration to identify $T_1$ with $G$. Use weights $1/h$ on $H$ and zero elsewhere. They are normalized since $N_1=G$, and their stabilizer for the left action is exactly $H$.
+
+For each right coset $Hq$ other than $H$, choose one representative $q$. Start with the $h$ vectors
+\[
+                v_{t,q}=e_{tq}-e_t\qquad(t\in H)
+\]
+on each such coset. They belong to $V_1$ and are permuted by $H$. Discard all the vectors for $u$ cosets. On a further $v$ cosets, one for each $L_i$, replace the $h$ vectors by the $[H:L_i]$ sums
+\[
+               \sum_{t\in D} v_{t,q}
+                    \qquad(D\text{ a left coset of }L_i\text{ in }H).
+\]
+The resulting set $B_1$ is $H$-invariant and independent. Each vector has a coordinate outside $H$ occurring in no other vector. We started with $|G|-h$ vectors in a space of dimension $|G|-1$. The two operations increase the codimension from $h-1$ to $c$. At least one coset is untouched, so $B_1$ is nonempty. The weights ensure that the stabilizer is precisely $H$.
+
+To realize this record as a restriction of a full witness, follow the first block by the explicit pairs $\{(i,0),(i,1)\}$ for $i\ge1$. Keep all labels empty. Complete $B_1$ to a basis of $V_1$ by $u_1,\ldots,u_c$. A difference basis of $W_2$ has $|T_1|$ elements, enough to mark distinct members $w_1,\ldots,w_c$. Adjoin to $B_1$ the full difference bases of $W_i$ for $i\ge2$ and the vectors $u_j+w_j$ for $1\le j\le c$. Subtracting $w_j$ from each of the latter recovers a basis, so this is a basis too. None of the added vectors lies in $V_1$. Extend the weights on each later pair of enumerations by $1,0$ in last-bit order.
+
+Finally, $c\ge h-1$ and $|G_nR_n|=|G_n|/h$. Equality in the orbit bound therefore requires $h=c+1$, which forces $(c+1)1_K\ne0$. Conversely, if $(c+1)1_K\ne0$, take the cyclic group of order $c+1$ and put $u=v=0$ in the construction above. The resulting record has codimension $c$ and stabilizer of order $c+1$.
+\end{proof}
+
+The first few admissible codimensions recover all subgroup indices. Indeed, each positive generator of $M(H)$ is at least $h/2$. For $1\le d<h$ and $h$ nonzero in $K$, it follows that
+\[
+ c=2h-1-d\ \text{is admissible}
+ \quad\Longleftrightarrow\quad
+ H\ \text{has a subgroup of index }d .
+\]
+For instance, over $\mathbb Q$ a cyclic group of order twelve can occur at codimension $21$, but $A_4$ cannot. The latter is generated by $3$-cycles, so it has no quotient of order two.
+
+In characteristic two the orbit bound is attainable at precisely the even codimensions. At codimension one every record has trivial stabilizer, while at codimension two a cyclic group of order three gives equality.
+
+\subsection{Recording the witnesses}
+
+For each $n\ge1$ we can record $\Fam_n$ by a single label on $F_n$. To see this, take $t\in T_n$. Its restriction to $F_j$ identifies $Q_{F_j}$ with $T_j$ by right composition. These identifications, for $1\le j\le n$, give ordered ambient coordinates for $V_n$ and ordered coordinates for $U_n$. Record each finite set $B\cap V_n$ in the ambient coordinates and record the functional by its values on the ordered unit vectors. Code the finite set of pairs by Lemma~\ref{code}. Denote the resulting tuple by $\ell_n(t)$.
+
+For $g\in G_n$, changing $t$ to $gt$ changes the data expressed in the old coordinates by $g^{-1}$, using the natural dual action on the functional. Since the coding is injective,
+\[
+              \ell_n(gt)=\ell_n(t)
+                    \quad\Longleftrightarrow\quad g\Fam_n=\Fam_n.
+\]
+In particular, appending the sequence of labels $(\ell_n)_{n\ge1}$ to $\Lab$ strictly decreases at least one of its groups $G_F$, by Corollary~\ref{obstruction}. All other groups can only decrease.
+
+\subsection{The recursion}
+
+We complete the proof of Theorem~\ref{main}. Assume $\MC$ and $\FB(K)$, fix $X$ and take a partition as in Section~\ref{local}. Before starting the recursion, consider \emph{all} sequences of finite index sets and groups of the kind used in Section~\ref{test}. They form a set, since all their terms belong to a fixed set determined by the partition. For each sequence, Lemma~\ref{functionals} gives a nonempty set of witness pairs. Use $\MC$ once to fix a finite nonempty subfamily for each sequence.
+
+Start with the empty list of labels. While the orders $|G_F|$ are unbounded, form the specified sequence of finite index sets, take the associated groups and use the previously fixed family of witnesses to append the labels just constructed. At limits concatenate in order of construction. Every list at a set stage is well-ordered. The recursion involves only the initial finite lists and the fixed well-order of $\fin(\delta)$.
+
+At a strict step, some pair $(F,g)$ with $g\in P_F$ disappears from the system of groups and can never reappear. More precisely, the successive systems are distinct subsets of
+\[
+                   S=\{(F,g):F\in\fin(\delta),\ g\in P_F\}.
+\]
+They cannot be strictly decreasing up to the Hartogs number of $\mathcal P(S)$. Thus at some stage the orders are bounded, and Lemma~\ref{bounded} gives the injection required in (4). This proves the theorem.
+
+
+\subsection{Changing the field}
+
+The scalar condition in Theorem~\ref{main} can be stated in terms of surjections. Recall Blass's principle of small violations of choice \cite{svc}. It asserts that there is a set $S$ such that every set is a surjective image of $\delta\times S$ for some ordinal $\delta$. Write $\mathsf{SVC}(S)$ for the statement with $S$ specified.
+
+\begin{corollary}\label{svcresult}
+Assume $\MC$. For every field $K$,
+\[
+              \B(K)\quad\Longleftrightarrow\quad
+                       \mathsf{SVC}(\tup).
+\]
+Over either base theory the existence of \emph{some} field with $\WB(K)$ is equivalent to $\MC$ together with small violations of choice. When such a field exists, one can find one in every characteristic.
+\end{corollary}
+\begin{proof}
+An injection into $\delta\times\tup$ gives a surjection in the other direction for nonempty target, and the empty target uses $\delta=0$. Conversely, given a surjection, take the least ordinal coordinate in each fiber. Apply $\MC$ to the resulting family of nonempty sets of scalar tuples. The finite nonempty selections in any one ordinal coordinate are pairwise disjoint, so their codes from Lemma~\ref{code}, together with that coordinate, give the required injection.
+
+For the existential assertion, recall from Section~\ref{finite} that $\WB(K)$ implies $\MC$. In the reverse direction take a witness $S$ to small violations of choice and the rational function field in variables indexed by $S$ over the desired prime field. Since $S$ injects into the field, $\mathsf{SVC}(\tup)$ follows.
+\end{proof}
+
+\begin{corollary}\label{change}
+Assume $\MC$ and let $L/K$ be a field extension. Then $\B(K)$ implies $\B(L)$. The converse holds whenever a well-orderable set generates $L$ as a field over $K$.
+\end{corollary}
+\begin{proof}
+The first assertion follows by inclusion of the scalar labels. For the second, fix a well-ordered family of generators and list all monomials in them, including $1$, in a well-order. Any element of $L$ is a fraction of two finite $K$-linear combinations of monomials. The index of a finite list and the two coefficient lists therefore give a surjection from a subset of an ordinal times $\tup$ onto $L$. Extending the map to the whole product by zero and taking finite tuples gives the same description of $L^{<\omega}$. Now compose with the surjections in $\mathsf{SVC}(L^{<\omega})$ and reindex the finitely many ordinal coordinates. This gives $\mathsf{SVC}(\tup)$.
+\end{proof}
+
+\section{The part of multiple choice supplied by the field}\label{scalar}
+
+There is a useful distinction between all sets and sets obtained from scalar coordinates. We explain how much of the multiple choice hypothesis in Theorem~\ref{main} follows directly from $\B(K)$.
+
+\Needspace{6\baselineskip}
+\begin{proposition}\label{scalarprop}
+Assume $\B(K)$, with no multiple choice hypothesis. For every ordinal $\lambda$ the set $K^\lambda$ is an ordinally indexed union of finite sets. The same holds for every image of a subset of $K^\lambda$.
+\end{proposition}
+
+For binary coordinates Guo \cite{guo} obtains well-orderability. See also Cançado's argument \cite{can} using disjoint finite sets of basis elements. In the scalar case the finite sets of labels in a given support need not have a specified order. Interpolating on these sets will take the place of ordering them.
+
+\begin{proof}
+Take an infinite initial ordinal $\kappa$ and put $X=W=K^\kappa$, regarding $X$ as a set and $W$ as a vector space. We write $U\trianglelefteq V$ if $U$ is a linear retract of $V$. Recall two results of \cite[Theorems~2.3 and~3.2]{guo} under $\B(K)$,
+\[
+                W^{(\omega)}\ \text{is injective},\qquad
+                W\otimes_K W\trianglelefteq W .
+\]
+Here injectivity means that every linear map from a subspace into the indicated space extends to the ambient space. A retract of an injective space is injective, by composing with the inclusion before extending and with the retraction afterwards. The two proofs use ordinal recursion, finite interpolation and linear extension, and precede the use of Foundation in \cite{guo}. They apply unchanged with atoms and without Foundation. Fix the maps in the second splitting and iterate them. It follows that
+\[
+                 Z=\bigoplus_{n\ge1,\ j<\omega}W^{\otimes n}
+                            \trianglelefteq W^{(\omega)}
+\]
+is injective. We follow the tensor argument of \cite[Proposition~4.1]{guo}, giving the modifications for scalar coordinates.
+
+Fix a basis $H$ of $W$. Index the coordinates of $W$ by the monomials in $\kappa$ variables, including $1$. For $x\in X$ let $g_x$ list the values at $x$ of all these monomials. The $g_x$ are independent by finite interpolation. In fact, finitely many coordinates separate any specified finite family of points, and the polynomials in Lemma~\ref{interp} then apply. Consequently each set
+\[
+                X_F=\{x:\operatorname{supp}_H(g_x)=F\}
+                  \quad(F\in\fin(H))
+\]
+has at most $|F|$ elements. The constant monomial ensures that $F$ is nonempty whenever $X_F$ is nonempty. The free space on $X_F$ has a specified ordered basis. Use the least finite coordinate set separating $X_F$ and apply Lemma~\ref{interp}. Thus $K^{(X)}$ has a basis indexed by the pairs $(F,j)$ with $j<|X_F|$.
+
+In the $(|F|,j)$ summand of $Z$ take all tensor words listing $F$ exactly once. These are disjoint nonempty finite sets of basis elements as $(F,j)$ varies. Their sums are independent. A functional taking value $1$ on each sum extends to $Z$ by the quotient and coordinate argument of Lemma~\ref{functionals}, here using $\B(K)$. Send the basis vector at $(F,j)$ to its sum. In the reverse direction send each word in its block to the vector at $(F,j)$ multiplied by the functional's value on that word, and all other words to zero. This proves $K^{(X)}\trianglelefteq Z$.
+
+Every subspace $L$ of $K^{(X)}$ is also injective. Fix a basis of $L$ and group its members by exact support $D\in\fin(X)$. Each group spans a subspace of $K^{(D)}$. Interpolation as above gives ordered coordinates on $K^{(D)}$. Restrict the coordinate forms to the subspace and keep each form that enlarges the span of those retained earlier. They form a basis of the dual because they separate points. Taking the dual basis gives a specified ordered basis of the subspace. The groups span a direct sum. Hence $L$ has a basis indexed by a subset of $\fin(X)\times\omega$.
+
+To embed that index set into $X$, record, for each finite set of coordinates $J\subseteq\kappa$, the finite set of restrictions $\{x|_J:x\in D\}$ using Lemma~\ref{code}, and use a separate block for the natural number. Pad finite strings with zeros after recording their lengths. The total coordinate set has size $\kappa$. Distinct finite sets are distinguished by a finite $J$ separating their union. The resulting injection of the basis index set into $X$ exhibits $L$ as a coordinate summand of $K^{(X)}$, up to isomorphism.
+
+Now let a subset of $X$ be partitioned into nonempty cells. The map taking unit vectors to the unit vectors of their cells splits, since its kernel is a subspace of $K^{(X)}$ and hence injective. Indeed, extend the identity on the kernel and restrict the original map to the null space of the extension. In each cell the support of the lift of its unit vector selects a finite nonempty subset.
+
+Finally let $Y=K^\lambda$ and $\eta=h(\mathcal P(Y))$, writing $h$ for the Hartogs number. Consider all pairs $(s,y)$ where $s$ is a sequence of length less than $\eta$ of disjoint nonempty finite subsets of $Y$ and $y\in Y\setminus\bigcup\operatorname{ran}s$. These pairs embed in $K^\kappa$ for one sufficiently large infinite initial ordinal $\kappa$. Use the preceding finite-set code in separate blocks for the entries, marking the domain of the sequence and recording $y$ separately. Partition the codes by $s$. The splitting just proved specifies a finite nonempty set of possible next points for every extendible $s$. Append this finite set at successors and take unions of sequences at limits. If this procedure continued for $\eta$ steps, the successive blocks would inject $\eta$ into $\mathcal P(Y)$. This proves the result for $Y$. Restricting blocks and taking their images gives the last assertion.
+\end{proof}
+
+\begin{corollary}\label{equiv}
+In $\ZF$ or $\ZFA$, the following are equivalent for any field $K$.
+\begin{enumerate}
+\item $\WB(K)$.
+\item $\MC$ and $\FB(K)$.
+\item $\B(K)$ and every set is an image of a subset of $K^\lambda$ for some ordinal $\lambda$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Section~\ref{finite} gives (1) to (2) and the coding of sets by an ordinal and a finite tuple under (1). This coding embeds into a scalar power by marking the ordinal coordinate with a unit vector. Thus (1) implies (3). Theorem~\ref{main} gives (2) to (1). Proposition~\ref{scalarprop} gives $\MC$ from (3).
+\end{proof}
+
+
+\section{Distinguishing sets by their membership graphs}\label{relative}
+
+Take a set $A$ containing all atoms, if there are any. Regard each member of $A$ as individually named. We impose the following condition on $A$. For every transitive set $T\supseteq A$, the only equivalence relation $R$ on $T$ satisfying the next two requirements is equality.
+\begin{enumerate}
+\item Every $a\in A$ has singleton $R$-class.
+\item If $x,y\in T\setminus A$ and $x\,R\,y$, then
+\begin{equation}\label{bisim}
+                   \{[z]_R:z\in x\}=\{[z]_R:z\in y\}.
+\end{equation}
+\end{enumerate}
+In other words, after naming the members of $A$, a bisimulation equivalence of the membership graph can identify no further points.
+
+One sufficient hypothesis is that membership be well-founded on every set disjoint from $A$. Indeed, if any class has more than one member, take a membership-minimal $x$ among the members of such classes. Every element of $x$ is in a singleton class. By \eqref{bisim} any $y$ equivalent to $x$ has exactly the same elements as $x$, a contradiction since $x,y$ are sets.
+
+\begin{theorem}\label{base}
+Suppose $A$ satisfies the condition above. Then the following are equivalent.
+\begin{enumerate}
+\item $\WB(K)$.
+\item $\B(K)$ and $A$ embeds into $K^\lambda$ for some ordinal $\lambda$.
+\item $\MC$ and $A$ embeds into $K^\lambda$ for some ordinal $\lambda$.
+\end{enumerate}
+\end{theorem}
+
+The difficulty is that a new description of a set records a \emph{set} of earlier descriptions, and at limits we must record a sequence of them. Repeatedly choosing larger scalar powers and partitions would require a sequence of choices. We use one scalar power and one partition throughout.
+
+\begin{proof}
+Condition (1) gives (2) and (3) by Section~\ref{finite}. Assume either (2) or (3), and fix an embedding of $A$. For any infinite initial ordinal $\theta$, the set $K^\theta$ admits a partition into ordinally indexed finite sets, by Proposition~\ref{scalarprop} in case (2) and directly in case (3).
+
+Given a set $X$, take a transitive set $T$ containing $X\cup A$ as a subset. Set
+\[
+                \eta=h(\mathcal P(T\times T))
+\]
+and choose an infinite initial ordinal $\theta$ larger than $\lambda$, $\eta$ and $h(\mathcal P(T))$. Fix a map $\pi:K^\theta\to\gamma$ to an ordinal with finite fibers. Also fix an injection
+\[
+                         \fin(K^\theta)\longrightarrow K^\theta
+\]
+by the finite-coordinate construction in the proof of Proposition~\ref{scalarprop}. We may record pairs of scalar sequences, and lists of length at most $\theta$ of such sequences, in $K^\theta$. Use fixed injections of the coordinate sets into $\theta$ and mark the domains with binary coordinates.
+
+We recursively assign codes $c_\alpha:T\to K^\theta$ for $\alpha<\eta$. Let $R_\alpha$ be equality of codes. Initially use the given embedding for $A$, marking its image with a distinct tag, and give every point outside $A$ the same code. At a limit take the ordered list of all earlier codes at each point.
+
+At a successor stage list, in increasing order, the ordinal values in $\pi[c_\alpha[T]]$ as $(\gamma_\xi)_{\xi<\beta}$. The nonempty fibers of $\pi\circ c_\alpha$ on $T$ are pairwise distinct subsets of $T$, so
+\[
+                            \beta<h(\mathcal P(T))<\theta .
+\]
+These fibers on $T$ may be infinite. What matters is that each contains only finitely many \emph{distinct codes}. For $x\in T\setminus A$ form the list
+\[
+                   \bigl(c_\alpha[x]\cap\pi^{-1}(\gamma_\xi)\bigr)_{\xi<\beta}.
+\]
+Use the fixed finite-set coding for each entry, then record the resulting list together with $c_\alpha(x)$ to obtain $c_{\alpha+1}(x)$. For $x\in A$ record the old code and an empty list. This defines the step from the fixed data alone.
+
+The equivalences $R_\alpha$ decrease, with intersections at limits. Some consecutive terms agree, since otherwise $\alpha\mapsto R_\alpha$ would inject $\eta$ into $\mathcal P(T\times T)$. At such a stage the classes on $A$ are singletons. Two equivalent points outside $A$ have equal lists, hence the same set of codes of members. Thus \eqref{bisim} holds for $R_\alpha$. The hypothesis on $A$ makes this equivalence equality.
+
+We have embedded $X$ into $K^\theta$. Pulling back the fibers of $\pi$ yields an ordinally indexed partition of $X$ into finite sets. Since $X$ was arbitrary, $\MC$ holds in either case. Within each block use the first finite set of scalar coordinates separating the codes in that block. The block index and the resulting finite tuple give condition (4) of Theorem~\ref{main}, proving (1).
+\end{proof}
+
+In particular, in set theory with Foundation over a set of atoms, multiple choice implies the existence of a field in each characteristic over which all spaces have well-orderable bases. Use independent variables indexed by the atoms.
+
+\begin{corollary}\label{afa}
+In pure $\ZF$ with Aczel's Anti-Foundation Axiom, $\B(K)$ is equivalent to $\AC$ for every field $K$.
+\end{corollary}
+\begin{proof}
+We verify the hypothesis for $A=\varnothing$. Recall the decoration formulation of the axiom \cite{aczel,dghj}. For a set of vertices with prescribed sets of successors, there is a unique assignment of a set to each vertex such that its assigned set consists of the sets assigned to its successors. If stated for accessible pointed graphs, the same assertion follows by adding a new root pointing to every old vertex.
+
+Give a transitive set $T$ the successors $x\mapsto x$. If $R$ satisfies \eqref{bisim}, the quotient has well-defined successor sets $[x]_R\mapsto\{[z]_R:z\in x\}$. Pull a decoration of the quotient back to $T$. This is a decoration of $T$, as is the identity. Uniqueness forces the identity to be constant on each class. Thus all classes are singletons.
+
+Now $\B(K)$ gives $\MC$ by (2) and (1) of Theorem~\ref{base} and Section~\ref{finite}. Apply (3) of that theorem with $\mathbb F_2$ to get $\WB(\mathbb F_2)$, hence choice by Corollary~\ref{wo}. The reverse implication is the usual well-ordering argument.
+\end{proof}
+
+The same reasoning with ordinary Foundation and $A=\varnothing$ recovers the result in pure $\mathsf{ZF}$. The next example shows what can happen when distinct sets have indistinguishable membership graphs.
+\section{A pure model without Foundation}\label{pure}
+
+\begin{theorem}\label{counter}
+Relative to the consistency of $\mathsf{ZFC}$, there is a model of pure $\ZF$ with multiple choice and a sequence of pairs having no choice function in which, in each characteristic, some field $K$ satisfies $\WB(K)$.
+\end{theorem}
+
+\begin{proof}
+Begin with the second Fraenkel model $M$ of set theory with atoms, as in \cite[Proposition~5.1]{guo}. In a ground model with choice, the set of atoms $A$ is partitioned into pairs $P_n$, $n<\omega$. The acting group is the product of the independent groups of flips of these pairs. A finite set of atoms supports an object if every group element fixing that set pointwise fixes the object. The model consists of the hereditarily finitely supported objects. Any proposed choice function on the pairs has a finite support, and a flip at a pair disjoint from this support gives a contradiction.
+
+For the multiple choice assertion we use finite orbits. For $X\in M$ fix a finite support of $X$ and let $H$ be its pointwise stabilizer. Each $H$-orbit in $X$ is finite, since each point has a finite support. Well-order the set of orbits in the ground model. The order is fixed by $H$, as each orbit is fixed setwise, so the ordered partition belongs to $M$. This proves $\MC$ there.
+
+We use the usual replacement of atoms by Quine atoms \cite[p.~6]{dghj}. We give the coding explicitly to avoid duplicating the singleton of an atom. Inside $M$, let $D$ consist of the objects $x$ for which the collection consisting of $x$ and its ordinary membership descendants contains no set of the form $\{a\}$ with $a\in A$. All atoms belong to $D$. On $D$ put
+\[
+                x\ E\ y\quad\Longleftrightarrow\quad
+                x\in y\ \text{or}\ x=y\in A .
+\]
+Every set $S$ of members of $D$ in $M$ has exactly one representative $[S]\in D$ with $E$-members precisely $S$. Take $[S]=a$ when $S=\{a\}$ for an atom $a$, and $[S]=S$ otherwise. Conversely, the $E$-members of each object of $D$ form a set in $M$.
+
+It follows that $(D,E)$ satisfies pure $\ZF$. Uniqueness gives Extensionality. Pairing and Union follow by forming the desired sets of $E$-members and taking representatives. For Power Set take the representatives of all subsets of the member set, then the representative of that collection. Separation and Replacement follow by relativizing the defining formulas to $(D,E)$ in $M$ and using the same representation rule. The pure well-founded ordinals, including $\omega$, are unchanged. Each former atom now has itself as its only member.
+
+A map between sets of members of $D$ in $M$ is transported by forming the ordered pairs with the new pairing operation and taking the representative of their set. Its graph can be decoded in the reverse direction. Thus the ordinally indexed finite partitions witnessing $\MC$ in $M$ yield such partitions in $(D,E)$. Any internal choice function for the original sequence of pairs would decode to one in $M$.
+
+Outside the set $[A]$, the relation $E$ is well-founded on each set, since it agrees there with ordinary membership in $M$. Finally take in $(D,E)$ the rational function field over any prime field in variables $t_a$ indexed by the members of $[A]$. The injection $a\mapsto t_a$ gives condition (3) of Theorem~\ref{base}, hence $\WB(K)$.
+\end{proof}
+
+The converse in Corollary~\ref{change} can fail even for an algebraic extension. Inside the field just constructed, let $L$ be generated over its prime field by the sums and products of the two variables in each pair. These generators are indexed by $\omega\times 2$, so $L$ is well-orderable by taking first expressions. Every variable satisfies the corresponding quadratic over $L$. Thus $K/L$ is algebraic, but $\FB(L)$ fails by Corollary~\ref{wo} whereas $\WB(K)$ holds. In particular the extension has infinite degree, since otherwise $K$ would be well-orderable.
+
+\section*{Scope of the formal proofs}
+
+The accompanying \href{https://github.com/GhoulRabbit/fixed-field-bases/tree/v1.0/lean}{Lean files} verify the finite projection argument of Lemma~\ref{proj}, the construction of the witnesses in Lemma~\ref{functionals} from bases of the two filtered spaces, the sharp bound in Theorem~\ref{growth} and Corollary~\ref{obstruction}. They also check the change of coordinates in the recording step for a given injective code. The group calculation starts with finite groups, faithful actions and surjective restriction maps. The proofs use ordinary Lean and mathlib, including classical choice. The stabilizer classification of Theorem~\ref{defect}, the set-theoretic implications over $\ZF$ and $\ZFA$, the scalar coding construction, the transfinite recursions and the consistency argument are proved in the text.
+
+\section*{Acknowledgment}
+Zirun Nie proposed investigating open problems in mathematical logic and asked for comparison with the original questions and previous solutions. Astra, an OpenAI Codex assistant, selected the fixed-field problem, developed the proofs, checked the sources and wrote the manuscript. In formalizing the finite-list argument, Astra replaced a stabilization argument by the sharp orbit estimate of Theorem~\ref{growth}. Astra then obtained the stabilizer classification in Theorem~\ref{defect} and completed the Lean proofs and the accompanying finite computations.
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1bp}
+\setlength{\parsep}{1bp}
+\bibitem{aczel}
+P. Aczel, \emph{Non-Well-Founded Sets}, CSLI Lecture Notes \textbf{14}, Stanford, 1988.
+
+\bibitem{ty}
+G. Barmpalias, S. Gao, J. He, T. Kihara, A. Nies, T. Slaman, C.-M. Tran, D. Turetsky, P. Welch, L. Yu and H. Zhang,
+\href{https://arxiv.org/pdf/2608.26628v2\#page=10}{Open problems in mathematical logic},
+arXiv:2608.26628v2 (2026), C.-M. Tran, Problem~6.1, p.~10.
+
+\bibitem{svc}
+A. Blass, \href{https://doi.org/10.1090/S0002-9947-1979-0542870-6}{Injectivity, projectivity, and the axiom of choice}, \emph{Trans. Amer. Math. Soc.} \textbf{255} (1979), 31--59.
+
+\bibitem{blass}
+A. Blass, \href{https://sites.lsa.umich.edu/ablass/wp-content/uploads/sites/1471/2025/10/bases-AC.pdf}{Existence of bases implies the axiom of choice}, in \emph{Axiomatic Set Theory} (Boulder, Colo., 1983), Contemp. Math. \textbf{31}, American Mathematical Society, 1984, 31--33.
+
+\bibitem{can}
+F. Cançado,
+\href{https://github.com/frederico-cancado/AC-zoo-results/blob/main/articles/2026-12-07-fixed-field-bases/fixed-field-bases.md}{Bases over one fixed field and the axiom of choice},
+research preprint, 7 December 2026.
+
+\bibitem{dghj}
+A. S. Daghighi, M. Golshani, J. D. Hamkins and E. Jeřábek,
+\href{https://arxiv.org/abs/1311.0814}{The foundation axiom and elementary self-embeddings of the universe}, arXiv:1311.0814v2 (2014).
+
+\bibitem{fmr}
+G. Fernandes, R. M. Mezabarba and V. de Oliveira Rodrigues,
+\href{https://arxiv.org/abs/2609.20140}{Existence of bases implies the axiom of choice, a foundation-free proof},
+arXiv:2609.20140v2 (2026).
+
+\bibitem{guo}
+Z. Guo,
+\href{https://arxiv.org/abs/2612.11596}{Bases over a fixed field and the axiom of choice},
+arXiv:2612.11596v1 (2026).
+
+\bibitem{levy}
+A. Lévy,
+\href{https://doi.org/10.4064/fm-50-5-475-483}{Axioms of multiple choice},
+\emph{Fund. Math.} \textbf{50} (1962), 475--483.
+
+\bibitem{mor}
+M. Morillon,
+\href{https://cmuc.karlin.mff.cuni.cz/pdf/cmuc0903/moril.pdf}{Linear forms and axioms of choice},
+\emph{Comment. Math. Univ. Carolin.} \textbf{50} (2009), 421--431.
+\end{thebibliography}
+\end{document}
