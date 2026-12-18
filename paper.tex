@@ -1,17 +1,11 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=25mm,vmargin=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math}
 \usepackage{microtype,needspace}
 \usepackage[hidelinks,unicode]{hyperref}
 \setmainfont{Times New Roman}
 \setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}
-\setlength{\parindent}{1.15em}
 \setlength{\emergencystretch}{2em}
-\raggedbottom
-\widowpenalty=10000
-\clubpenalty=10000
-\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -33,14 +27,19 @@
 \newcommand{\fin}{\operatorname{Fin}}
 \newcommand{\id}{\operatorname{id}}
 \hypersetup{pdftitle={Bases over a fixed field under multiple choice},pdfauthor={Zirun Nie}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries Bases over a fixed field under multiple choice\par}
-\vspace{5pt}{\large Zirun Nie\par}
-Qiuzhen College, Tsinghua University\par
-15 December 2026 \quad Version 1.0
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 15 December 2026
 \end{center}
-
 \noindent\textbf{Abstract.}
 Work without Foundation, allowing atoms, and assume multiple choice. Fix a field $K$. If every $K$-space that is an increasing union of a sequence of finite-dimensional subspaces has a basis, then every $K$-space has a well-orderable basis. These conditions hold precisely when every set embeds in the product of an ordinal and the set of finite tuples from $K$. For well-orderable $K$ they are equivalent to choice. The key estimate concerns the orbit of a finite record of a basis and a linear form. Each time the basis spans an earlier stage and then contributes a new vector, the number of distinct records at least doubles. This doubling bound is sharp in every characteristic. We also classify the possible stabilizers of a record of codimension $c$ in terms of their subgroup indices. The order bound $c+1$ is attained for some record exactly when $(c+1)1_K\ne0$. In pure set theory without Foundation, bases over one field can coexist with failure of choice for pairs. With Aczel's Anti-Foundation Axiom, bases over any one field imply choice even without assuming multiple choice.
 
