@@ -4,7 +4,9 @@ Zirun Nie · Qiuzhen College, Tsinghua University · 15 December 2026 · Version
 
 [Paper (PDF)](paper.pdf) · [Paper page](https://ghoulrabbit.github.io/fixed-field-bases/) · [TeX source](paper.tex) · [Lean proofs](lean/README.md) · [Citation](CITATION.cff)
 
-## Does the existence of bases over one fixed field imply the axiom of choice?
+## Vector space bases over a fixed field and the axiom of choice
+
+Does the existence of bases over one fixed field imply the axiom of choice?
 
 C.-M. Tran’s Tianyuan Problem 6.1 asks about one prescribed scalar field. Guo and Cançado have treated ordinary pure ZF. This paper studies what remains when Foundation is omitted, including in set theory with atoms.
 
@@ -18,7 +20,9 @@ A basis can mix different stages. Fix an earlier stage, wait until the vectors s
 
 Theorem 4.4 determines exactly which groups occur as stabilizers of records of codimension c. For a group H of order h, the integer h must be nonzero in K, and c must be h − 1 plus a sum of copies of h and of differences h − [H : L] for subgroups L of H. Every admissible pair occurs at the first block of a full witness. The stabilizer has order at most c + 1. For fixed K and c this bound is attained in some system if and only if c + 1 is nonzero in K. A cyclic group of that order realizes equality. In characteristic two this happens precisely at even codimensions.
 
-## 固定一个域，所有向量空间都有基能推出选择公理吗？
+## 固定域上的向量空间基与选择公理
+
+固定一个域，所有向量空间都有基能推出选择公理吗？
 
 本文研究去掉基础公理的情形，允许有原子。在多重选择公理下，即使只对能写成递增有限维子空间序列之并的空间要求有基，也能得到所有空间都有可良序的基。若固定的域可良序，这就推出选择公理。
 
@@ -40,7 +44,7 @@ The separate finite computations test all 4,096 binary labelings of the ordering
 
 Run `python verify.py` with Python 3.10 or later and the standard library. [Finite test program](verify.py) · [Recorded output](verification.txt). To build the paper, run XeLaTeX on `paper.tex` until the references agree, with Times New Roman and TeX Gyre Termes Math installed.
 
-Zirun Nie proposed investigating open problems in mathematical logic and asked for comparison with the original questions and previous solutions. Astra, an OpenAI Codex assistant, selected the fixed-field problem, developed the proofs, checked the sources and wrote the manuscript. In formalizing the finite-list argument, Astra replaced a stabilization argument by the sharp orbit estimate of Theorem 4.2. Astra then obtained the stabilizer classification in Theorem 4.4 and completed the Lean proofs and the accompanying finite computations.
+I proposed investigating open problems in mathematical logic and asked for comparison with the original questions and previous solutions. Astra, an AI assistant from OpenAI, selected the fixed-field problem, developed the proofs, checked the sources and wrote the manuscript. In formalizing the finite-list argument, Astra replaced a stabilization argument by the sharp orbit estimate of Theorem 4.2. Astra then obtained the stabilizer classification in Theorem 4.4 and completed the Lean proofs and the accompanying finite computations.
 
 ## Citation
 
