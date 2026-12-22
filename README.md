@@ -48,4 +48,4 @@ Zirun Nie. Bases over a fixed field under multiple choice. Preprint, version 1.0
 
 [Version 1.0](https://github.com/GhoulRabbit/fixed-field-bases/tree/v1.0)
 
-PDF SHA-256 b051fae1bd6404db21f6bfaddfb0cce5624bffcee12d21acfbd1d450a719861c
+PDF SHA-256 2c48479fd2de7b48043c5199f3d2960c3eb1e385ecd7270ff632802660f1ad05
