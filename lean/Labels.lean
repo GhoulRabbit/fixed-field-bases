@@ -70,7 +70,7 @@ theorem recover_table :
     recover a '' table a F = takeData n '' F := by
   unfold table
   rw [Set.image_image,Set.image_image]
-  simp only [Function.comp_def,recover_record]
+  simp only [recover_record]
 
 omit [Field K] in
 theorem encode_push (x : Vec T K) :
@@ -84,7 +84,7 @@ theorem record_act (d : Data T K) :
   apply Prod.ext
   · change encode (moved a g) '' (push g '' d.1) = encode a '' d.1
     rw [Set.image_image]
-    simp only [Function.comp_def,encode_push]
+    simp only [encode_push]
   · exact encode_push _ _ _
 
 theorem same_table :
@@ -92,11 +92,11 @@ theorem same_table :
       act g '' (takeData n '' F) = takeData n '' F := by
   have z : act g '' (takeData n '' F) = takeData n '' (act g '' F) := by
     rw [Set.image_image,Set.image_image]
-    simp only [Function.comp_def,act_take]
+    simp only [act_take]
   have h : table (moved a g) (act g '' F) = table a F := by
     unfold table
     rw [← z,Set.image_image]
-    simp only [Function.comp_def,record_act]
+    simp only [record_act]
   constructor
   · intro e
     rw [z,← recover_table (moved a g),← recover_table (moved a g) F,h,e]
@@ -131,7 +131,7 @@ theorem System.quantitative (P : System) {B : Set (Vec P.tower.cells K)}
   have d := congrArg (Frame.recover a) e
   change Frame.recover a (Frame.record a (act (P.diagonal n (p i)) (takeData n (B,w)))) =
     Frame.recover a (Frame.record a (act (P.diagonal n (p j)) (takeData n (B,w)))) at d
-  rw [act_take,act_take,Frame.recover_record,Frame.recover_record,
+  erw [act_take,act_take,Frame.recover_record,Frame.recover_record,
     ← act_take,← act_take,hp i,hp j] at d
   exact inj d
 

@@ -24,9 +24,11 @@ def motion {n : ℕ} (z : Changes n) : Motion pairs :=
     left_inv := by
       rintro ⟨a,b⟩
       simp
+      rfl
     right_inv := by
       rintro ⟨a,b⟩
-      simp }
+      simp
+      rfl }
 
 theorem atBit_one (n i : ℕ) : atBit (1 : Changes n) i = 1 := by
   unfold atBit
@@ -52,6 +54,7 @@ def swaps (n : ℕ) : Subgroup (Motion pairs) where
     apply Equiv.ext
     rintro ⟨a,b⟩
     simp [motion,atBit_one]
+    rfl
   mul_mem' := by
     rintro _ _ ⟨x,rfl⟩ ⟨y,rfl⟩
     refine ⟨x*y,?_⟩
@@ -59,6 +62,7 @@ def swaps (n : ℕ) : Subgroup (Motion pairs) where
     apply Equiv.ext
     rintro ⟨a,b⟩
     simp [motion,atBit_mul]
+    rfl
   inv_mem' := by
     rintro _ ⟨x,rfl⟩
     refine ⟨x⁻¹,?_⟩

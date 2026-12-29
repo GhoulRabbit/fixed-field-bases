@@ -53,7 +53,7 @@ theorem coordinate_nonzero {J : Type} (b : Basis J K V) {y : V} (n : y ≠ 0) :
   apply n
   rw [b.ext_elem_iff]
   intro i
-  rw [map_zero,Finsupp.zero_apply]
+  rw [map_zero,zero_apply]
   exact h i
 
 theorem from_quotient {J : Type} (p : LinearIndependent K v)

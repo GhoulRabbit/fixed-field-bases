@@ -141,7 +141,7 @@ theorem Fixes.record {g : Motion T} {n : ℕ} (h : Fixes g n) (d : Data T K) :
   · change push g (cut n d.2) = cut n d.2
     apply h.trivial_on
     intro j k t
-    simp [takeData,cut,not_lt.mpr k]
+    simp [cut,not_lt.mpr k]
 
 end Symmetry
 

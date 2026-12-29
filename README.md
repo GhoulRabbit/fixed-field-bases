@@ -4,6 +4,8 @@ Zirun Nie · Qiuzhen College, Tsinghua University · 15 December 2026 · Version
 
 [Paper (PDF)](paper.pdf) · [Paper page](https://ghoulrabbit.github.io/fixed-field-bases/) · [TeX source](paper.tex) · [Lean proofs](lean/README.md) · [Citation](CITATION.cff)
 
+**Lean 4.37.1.** [`lean-v4.37.1`](https://github.com/GhoulRabbit/fixed-field-bases/tree/lean-v4.37.1) fixes the proof files and toolchain for this check. See [build instructions](lean/README.md) and the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/fixed-field-bases/tree/bac479e26552ea0b784cf393cc0bfdc2c0570eb6). The manuscript remains at version 1.0. Its statements and the scope of the formalization are unchanged. Historical checksums and version-specific scripts apply to the original snapshot.
+
 ## Vector space bases over a fixed field and the axiom of choice
 
 Does the existence of bases over one fixed field imply the axiom of choice?
@@ -38,7 +40,7 @@ Theorem 4.4 determines exactly which groups occur as stabilizers of records of c
 
 Lean verifies finite projections, the construction of the normalized linear form from a quotient basis, the exponential bound and its sharpness, the finite-list obstruction and the change of coordinates for a given injective code. The record covers 110 named proofs in 13 modules. These proofs use ordinary Lean and mathlib with classical choice. The stabilizer classification in Theorem 4.4, the implications in set theory without Foundation, the coding by scalar tuples, transfinite arguments and consistency construction are proved in the manuscript.
 
-[Lean statements and reproduction](lean/README.md) · [Lean record](lean/verification.txt)
+[Lean statements and reproduction](lean/README.md) · [Lean record](lean/verification-4.37.1.json)
 
 The separate finite computations test all 4,096 binary labelings of the orderings of a pair and a triple, projected subgroups for two small block systems, scalar codes over three finite fields and finite membership graphs. For two binary levels they exhaust 60,153 records over the fields with two and three elements. On one three-point block over the binary field they exhaust 3,654,560 records. Exactly 14 have stabilizer of order three, in codimensions two, four and five.
 

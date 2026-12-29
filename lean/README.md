@@ -21,14 +21,45 @@ All declarations below lie in the `Symmetry` namespace. The field is an arbitrar
 
 The formal proofs are in ordinary Lean with mathlib. They use classical choice. They make no claim to formalize a model of set theory without choice or Foundation. The passage from the original labels to the restriction system, the explicit coding by finite scalar tuples, the stabilizer classification in Theorem 4.4, the recursion over lists of labels and the implications and models in Sections 5–7 are in the paper. The [Python checks](../verify.py) give separate finite tests.
 
-## Reproduction
+## Lean 4.37.1
 
-Use Lean 4.19.0 with the [pinned mathlib revision](lakefile.toml) and Python 3.10 or later. In this directory run
+13 source files compiled with 0 warnings. The [record](verification-4.37.1.json) gives the source hashes, build order, warning counts and dependency revisions. The [toolchain](lean-toolchain) and [Lake configuration](lakefile.toml) fix Lean and [mathlib](https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf).
+
+The following 22 declarations now depend on `Classical.choice`.
+
+* `Symmetry.Before.mono`
+* `Symmetry.Fixes.mono`
+* `Symmetry.Fixes.record`
+* `Symmetry.Fixes.trivial_on`
+* `Symmetry.Frame.encode_push`
+* `Symmetry.Frame.record_act`
+* `Symmetry.LocallyFull.mono`
+* `Symmetry.Many.one`
+* `Symmetry.act_injective`
+* `Symmetry.act_mul`
+* `Symmetry.act_one`
+* `Symmetry.act_take`
+* `Symmetry.has_name`
+* `Symmetry.push_apply`
+* `Symmetry.push_before`
+* `Symmetry.push_injective`
+* `Symmetry.push_mul`
+* `Symmetry.push_one`
+* `Symmetry.stable_new`
+* `Symmetry.stable_weight`
+* `Symmetry.take_take`
+* `Symmetry.trim_act`
+
+88 previously checked axiom sets are unchanged.
+
+The direct build used the default warning policy. The logs were checked separately for warnings. The earlier scripts and verification records refer to Lean 4.19.0. The current run used direct compilation and separate axiom checks.
+
+From this directory, with Elan, Git and Python 3.11 or later installed, run
 
 ```sh
 lake update
 lake exe cache get
-lake env python verify.py --jobs 1 --report rerun.txt
+python verify-4.37.1.py
 ```
 
-The [verifier](verify.py) compiles all 13 local modules into a new empty object directory with warnings treated as errors. It checks the declared names and the axiom output for all 110 named proofs, allowing only `propext`, `Classical.choice` and `Quot.sound`. The [record](verification.txt) gives source hashes and dependencies for every named proof. To compare hashes, preserve LF line endings when checking out the files.
+The [rebuild script](verify-4.37.1.py) checks the pinned revisions and source hashes, compiles the files in a fresh directory and compares the axiom reports by name. Use `python verify-4.37.1.py --inputs-only` for a source and configuration check without compilation. For the original commands and evidence, check out the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/fixed-field-bases/tree/bac479e26552ea0b784cf393cc0bfdc2c0570eb6).

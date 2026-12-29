@@ -29,7 +29,7 @@ theorem FilteredSpace.quotient (h : FilteredSpace K V) (L : Submodule K V) :
   obtain ⟨p,mono,fin,all⟩ := h
   refine ⟨fun n => (p n).map L.mkQ,fun _ _ l => map_mono (mono l),?_,?_⟩
   · intro n
-    letI := fin n
+    let := fin n
     exact Module.Finite.map (p n) L.mkQ
   · rw [← Submodule.map_iSup,all,Submodule.map_top,Submodule.range_mkQ]
 
@@ -42,7 +42,7 @@ theorem filtered_ground (T : Cells) (K : Type) [Field K] :
   have mono : Monotone p := fun _ _ l => comap_mono (stage_mono l)
   refine ⟨p,mono,?_,?_⟩
   · intro n
-    letI := stage_finite T K n
+    let := stage_finite T K n
     let f : p n →ₗ[K] stage T K n :=
       { toFun := fun x => ⟨x.val.val,x.property⟩
         map_add' := fun _ _ => rfl

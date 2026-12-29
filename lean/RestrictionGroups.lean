@@ -46,7 +46,7 @@ def diagonal (n : ℕ) : P.G n →* (∀ j, Equiv.Perm (P.point j)) where
     by_cases h : j < n <;> simp [h]
 
 theorem at_level {n j : ℕ} (g : P.G n) (h : j < n) :
-    P.diagonal n g j = P.actOn j (P.res h g) := dif_pos h
+    P.diagonal n g j = P.actOn j (P.res h g) := dite_eq_left h
 
 theorem kernel_moves (j : ℕ) :
     ∃ g : P.G (j+1), P.res (Nat.le_succ j) g = 1 ∧ g ≠ 1 := by
@@ -86,7 +86,7 @@ kernel of the homomorphism from length j+1 to length j. -/
 theorem cell_eq (j : ℕ) (t u : P.point j) :
     u ∈ P.tower.cells.cell j t ↔
     ∃ g : P.G (j+1), P.res (Nat.le_succ j) g = 1 ∧ P.actOn j g t = u := by
-  rw [show P.tower.cells.cell j t = P.tower.orbit j t from rfl,P.tower.mem_orbit]
+  erw [show P.tower.cells.cell j t = P.tower.orbit j t from rfl,P.tower.mem_orbit]
   constructor
   · rintro ⟨_,⟨g,rfl⟩,h,c⟩
     refine ⟨g,?_,?_⟩
@@ -106,6 +106,7 @@ theorem cell_eq (j : ℕ) (t u : P.point j) :
       have z := P.comp k (Nat.le_succ j) g
       rw [h,map_one] at z
       rw [P.at_level g (Nat.lt_succ_of_lt k),← z,map_one]
+      rfl
     · rw [P.at_level g (Nat.lt_succ_self _),P.id]
       exact c
 

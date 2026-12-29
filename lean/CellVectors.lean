@@ -39,10 +39,10 @@ theorem indicator_at (K : Type) [Field K] (j : ℕ) (t : T.Point j) :
     indicator K (namedCell T j t) ⟨j,t⟩ = 1 := by
   classical
   change (∑ u ∈ T.cell j t, atom (T:=T) K j u) ⟨j,t⟩ = 1
-  rw [Finsupp.finset_sum_apply,sum_eq_single t]
+  rw [sum_apply,sum_eq_single t]
   · simp [atom]
   · intro u _ hu
-    simp [atom,Finsupp.single_apply,hu]
+    simp [atom,hu]
   · intro a
     exact False.elim (a (T.self j t))
 
@@ -51,7 +51,7 @@ theorem indicator_away (K : Type) [Field K] (j : ℕ) (t : T.Point j) (i : CellI
   classical
   obtain ⟨k,u,rfl⟩ := has_name i
   change (∑ a ∈ T.cell k u, atom (T:=T) K k a) ⟨j,t⟩ = 0
-  rw [Finsupp.finset_sum_apply]
+  rw [sum_apply]
   apply sum_eq_zero
   intro a ha
   have diff : (⟨k,a⟩ : Coord T) ≠ ⟨j,t⟩ := by
@@ -61,7 +61,7 @@ theorem indicator_away (K : Type) [Field K] (j : ℕ) (t : T.Point j) (i : CellI
     unfold namedCell
     congr 1
     exact Subtype.ext (T.same j u t ha).symm
-  simp [atom,Finsupp.single_apply,diff]
+  simp [atom,diff]
 
 theorem independent_cells (T : Cells) (K : Type) [Field K] :
     LinearIndependent K (indicator (T:=T) K) := by
@@ -69,11 +69,11 @@ theorem independent_cells (T : Cells) (K : Type) [Field K] :
   intro s f h i hi
   obtain ⟨j,t,rfl⟩ := has_name i
   have z := DFunLike.congr_fun h (⟨j,t⟩ : Coord T)
-  rw [Finsupp.finset_sum_apply,sum_eq_single (namedCell T j t)] at z
-  · simpa only [Finsupp.smul_apply,indicator_at,smul_eq_mul,mul_one,
-      Finsupp.zero_apply] using z
+  rw [sum_apply,sum_eq_single (namedCell T j t)] at z
+  · simpa only [smul_apply,indicator_at,smul_eq_mul,mul_one,
+      zero_apply] using z
   · intro a _ e
-    rw [Finsupp.smul_apply,indicator_away K j t a e,smul_zero]
+    rw [smul_apply,indicator_away K j t a e,smul_zero]
   · intro bad
     exact False.elim (bad hi)
 

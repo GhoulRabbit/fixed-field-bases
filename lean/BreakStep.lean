@@ -68,7 +68,7 @@ theorem outside (S : Finset (Vec T K)) (eq : ∀ x, x ∈ S ↔ x ∈ newAt B s 
   obtain ⟨v,h,n⟩ := e.fresh
   have mem : v ∈ S := (eq _).mpr ⟨h,n⟩
   have hne : v ∉ span K (slice B m \ {v}) := by
-    simpa using (linearIndepOn_iff_not_mem_span.mp e.independent v h)
+    simpa using (linearIndepOn_iff_notMem_span.mp e.independent v h)
   intro a
   have j : slice B s ⊆ slice B m \ {v} := by
     intro u k
@@ -125,7 +125,7 @@ theorem stable_sum (e : act g (takeData m (B,w)) = takeData m (B,w))
     (S : Finset (Vec T K)) (eq : ∀ x, x ∈ S ↔ x ∈ newAt B s m)
     (j : ℕ) (t : T.Point j) :
     (∑ x ∈ S, x) j t = (∑ x ∈ S, x) j (g j t) := by
-  simp only [sum_apply]
+  simp only [Finset.sum_apply]
   apply sum_bij (fun x _ => push g x)
   · intro x hx
     exact (eq _).mpr ((stable_new e).mpr ((eq _).mp hx))
@@ -142,7 +142,7 @@ theorem stable_weight (e : act g (takeData m (B,w)) = takeData m (B,w))
   have a : push g (cut m w) = cut m w := congrArg Prod.snd e
   have c := push_apply g (cut m w) j t
   rw [a] at c
-  simpa only [cut,l,if_true] using c
+  simpa only [cut,l,ite_true] using c
 
 theorem Step.separate {G : Subgroup (Motion T)} (e : Step B r s m)
     (a : NormAt w m) (p : LocallyFull G m) :

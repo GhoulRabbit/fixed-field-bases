@@ -113,7 +113,7 @@ theorem in_stage {n : ℕ} : slice B n ⊆ stage T K n := by
   exact ⟨h.2,a.2⟩
 
 theorem slice_finite (n : ℕ) : (slice B n).Finite := by
-  letI := stage_finite T K n
+  let := stage_finite T K n
   let f : slice B n → stage T K n := fun x => ⟨x.val,b.in_stage x.property⟩
   have q : LinearIndependent K f := by
     apply LinearIndependent.of_comp (stage T K n).subtype
@@ -139,7 +139,7 @@ theorem covered (r : ℕ) : ∃ s, r ≤ s ∧ stage T K r ≤ span K (slice B s
     exact le_iSup _ _
   have c := (fg_iff_compact _).mp (Module.Finite.iff_fg.mp (stage_finite T K r))
   obtain ⟨_,⟨s,rfl⟩,p⟩ :=
-    (CompleteLattice.isCompactElement_iff_le_of_directed_sSup_le _ _).mp c
+    (isCompactElement_iff_le_of_directed_sSup_le _).mp c
       (Set.range f) (Set.range_nonempty f) mono.directed_le.directedOn_range l
   exact ⟨max r s,le_max_left _ _,p.trans (mono (le_max_right _ _))⟩
 

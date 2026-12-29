@@ -1,0 +1,928 @@
+{
+  "auditImports": [
+    "Projection.lean",
+    "Sharp.lean",
+    "Labels.lean"
+  ],
+  "axiomChanges": {
+    "Symmetry.Before.mono": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Symmetry.Fixes.mono": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Symmetry.Fixes.record": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Symmetry.Fixes.trivial_on": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Symmetry.Frame.encode_push": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Symmetry.Frame.record_act": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Symmetry.LocallyFull.mono": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Symmetry.Many.one": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Symmetry.act_injective": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Symmetry.act_mul": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Symmetry.act_one": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Symmetry.act_take": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Symmetry.has_name": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Symmetry.push_apply": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Symmetry.push_before": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Symmetry.push_injective": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Symmetry.push_mul": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Symmetry.push_one": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Symmetry.stable_new": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Symmetry.stable_weight": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Symmetry.take_take": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    },
+    "Symmetry.trim_act": {
+      "new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "old": [
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  },
+  "axioms": {
+    "Symmetry.Before.mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.Chain.exponential": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.FilteredSpace.quotient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.Fixes.mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.Fixes.record": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.Fixes.trivial_on": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.Frame.decode_encode": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.Frame.encode_push": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.Frame.record_act": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.Frame.recover_record": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.Frame.recover_table": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.Frame.same_label": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.Frame.same_table": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.FullBasis.all_slices": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.FullBasis.appears": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.FullBasis.chain": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.FullBasis.covered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.FullBasis.has_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.FullBasis.in_stage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.FullBasis.later": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.FullBasis.slice_finite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.LocalSystem.attained": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.LocalSystem.eventual": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.LocalSystem.onto": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.LocalSystem.shrinking": [],
+    "Symmetry.LocalSystem.stable_permitted": [],
+    "Symmetry.LocallyFull.mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.Many.bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.Many.doubled": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.Many.one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.NormAt.mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.Normalized.at_prefix": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.PairExample.all_steps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.PairExample.atBit_inv": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.PairExample.atBit_mul": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.PairExample.atBit_one": [],
+    "Symmetry.PairExample.basis": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.PairExample.covers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.PairExample.delta_at": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.PairExample.delta_away": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.PairExample.delta_before": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.PairExample.delta_li": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.PairExample.delta_slice": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.PairExample.delta_stage": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.PairExample.every_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.PairExample.expanded_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.PairExample.locally_full": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.PairExample.norm": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.PairExample.off_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.PairExample.on_row": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.PairExample.sharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.PairExample.two_terms": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.PairExample.upper_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.Step.bounded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.Step.outside": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.Step.separate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.Step.sum_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.System.at_level": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.System.cell_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.System.kernel_moves": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.System.obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.System.quantitative": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.System.separating_table": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.Tower.compose": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.Tower.exponential": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.Tower.growth": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.Tower.locally_full": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.Tower.mem_orbit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.Tower.obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.Tower.reverse": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.Tower.stays": [
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.Tower.witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.act_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.act_mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.act_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.act_take": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.basis_set": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.common_image": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.common_ne_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.coordinate_nonzero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.evaluation_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.exponential_witness": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.filtered_free": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.filtered_ground": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.filtered_witnesses": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.finite_list": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.finite_obstruction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.from_quotient": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.has_name": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.independent_cells": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.indicator_at": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.indicator_away": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.new_vector": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.normalized_functional": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.normalized_iff": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.push_apply": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.push_before": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.push_injective": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.push_mul": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.push_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.slice_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.stable_new": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.stable_sum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.stable_weight": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.stage_finite": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.stage_mono": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.take_take": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.trim_act": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.vanish": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Symmetry.witnesses_of_bases": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "compilerOptions": [
+    "-j",
+    "1"
+  ],
+  "formalizationTag": "lean-v4.37.1",
+  "format": 1,
+  "lean": "6be762c4573d467cf3159beda61a8e74cc269a36",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "method": "Direct compilation and named axiom queries. The original version-specific wrapper was not run.",
+  "modules": [
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "Projection.lean",
+      "sha256": "ddef4839e391363ac59677ec6a94bf858abd4869039e90813ec4a5c7967d1ee3",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "StageMotion.lean",
+      "sha256": "3565ea1a5a889347fbb75a2d971fa42d2a7b276cb983b99cbcdc128a7c0484fd",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "StageMotion.lean"
+      ],
+      "path": "Stages.lean",
+      "sha256": "edd75eb0de7a427441d14d1ca10cc6af4cf0c0e0320405a211878bdb735a3a8d",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Stages.lean"
+      ],
+      "path": "BreakStep.lean",
+      "sha256": "c95fbd2f1043e5d0e2fa10d89c48d6d4c7cf85a3f25c17eb4cc906f56fec7471",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Stages.lean"
+      ],
+      "path": "CellVectors.lean",
+      "sha256": "45762d037a6991a658e410b0fccce3826dffe2d20a47e8957b5eeb790451c85e",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "BreakStep.lean"
+      ],
+      "path": "OrbitGrowth.lean",
+      "sha256": "069e35b760f79d86f21572fc4668eac05088fe3e65dcbf61fab70e2fd176f468",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "CellVectors.lean"
+      ],
+      "path": "Normalization.lean",
+      "sha256": "5b2ba564f7bc30bf1ae073c7492de514287dec9d4e88196bb4618698f18afaaa",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "OrbitGrowth.lean"
+      ],
+      "path": "PairBasis.lean",
+      "sha256": "e349ce068492f9f26449313ab4af500ad6926da4024e3a3aac0ec5a369de5c95",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "OrbitGrowth.lean"
+      ],
+      "path": "Towers.lean",
+      "sha256": "4bc502e8ae4564049e8ec9eefb69556b88a87c6efa845b189dbd1404a57d2c75",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "PairBasis.lean"
+      ],
+      "path": "Sharp.lean",
+      "sha256": "c456e06a0c7666ebd05644156943036456de062fb5f3a3b8e5473fa67a21034a",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Normalization.lean",
+        "Towers.lean"
+      ],
+      "path": "FilteredSpaces.lean",
+      "sha256": "010527a1acc660a5d2a361bb937b0b45833ec8e8a5803316872a120217f1df2c",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "FilteredSpaces.lean"
+      ],
+      "path": "RestrictionGroups.lean",
+      "sha256": "d00590e4f9c60ffe81e8fa3b1205d30f409699efb08bdda0e467274074485044",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "RestrictionGroups.lean"
+      ],
+      "path": "Labels.lean",
+      "sha256": "d3336d3e7c0ba721aae57d96c56acb2e295f5ddd83c3b6f7850349a93b13209e",
+      "warnings": 0
+    }
+  ],
+  "packages": {
+    "Cli": "34f029c3662d55f9d83b8231c636030769aaa555",
+    "LeanSearchClient": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+    "Qq": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+    "aesop": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+    "batteries": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+    "importGraph": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "plausible": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+    "proofwidgets": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+  },
+  "paperVersion": "1.0",
+  "previousCommit": "bac479e26552ea0b784cf393cc0bfdc2c0570eb6",
+  "priorAxiomCount": 110,
+  "scope": "Compilation of the listed Lean sources. See README.md for the scope of the proofs.",
+  "sourceFiles": 13,
+  "warningCount": 0
+}

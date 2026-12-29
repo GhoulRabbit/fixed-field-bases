@@ -30,7 +30,7 @@ variable {K : Type} [Field K]
 theorem two_terms (x : Vec pairs K) (j : ℕ) (a : Past j) (b : Bool) :
     (∑ u ∈ pairs.cell j (a,b), x j u) = x j (a,false) + x j (a,true) := by
   change (∑ u ∈ ({(a,false),(a,true)} : Finset (Past j × Bool)), x j u) = _
-  rw [sum_insert (by simp),sum_singleton]
+  erw [sum_insert (by simp),sum_singleton]
 
 def wt (K : Type) [Field K] : Vec pairs K :=
   fun _ t => if t.2 then 0 else 1
@@ -49,7 +49,8 @@ def delta (K : Type) [Field K] (i : Index) : Vec pairs K :=
 theorem on_row (K : Type) [Field K] (j : ℕ) (a b : Past j) (t : Bool) :
     delta K ⟨j,a⟩ j (b,t) = if b = a then (if t then -1 else 1) else 0 := by
   unfold delta
-  rw [Pi.single_eq_same]
+  dsimp only
+  erw [Pi.single_eq_same]
 
 theorem off_row (K : Type) [Field K] {j k : ℕ} (a : Past j) (ne : k ≠ j) :
     delta K ⟨j,a⟩ k = 0 :=
@@ -68,12 +69,22 @@ theorem delta_away (K : Type) [Field K] (j : ℕ) (a : Past j) {i : Index} (ne :
   · rw [off_row K b h]
     rfl
 
+private theorem sum_at_pair {ι : Type*} (s : Finset ι) (w : ι → K)
+    (x : ι → Vec pairs K) (j : ℕ) (q : Past j × Bool) :
+    (∑ i ∈ s, w i • x i) j q = ∑ i ∈ s, w i * x i j q := by
+  let L : Vec pairs K →ₗ[K] K :=
+    { toFun := fun v => v j q
+      map_add' := fun _ _ => rfl
+      map_smul' := fun _ _ => rfl }
+  exact map_sum L (fun i => w i • x i) s
+
 theorem delta_li (K : Type) [Field K] : LinearIndependent K (delta K) := by
   rw [linearIndependent_iff']
   intro s f h i hi
   obtain ⟨j,a⟩ := i
   have z := congrFun (congrFun h j) (a,false)
-  simp only [sum_apply,Pi.smul_apply,smul_eq_mul,Pi.zero_apply] at z
+  rw [sum_at_pair] at z
+  change (∑ b ∈ s, f b * delta K b j (a,false)) = 0 at z
   rw [sum_eq_single (⟨j,a⟩ : Index)] at z
   · simpa only [delta_at,mul_one] using z
   · intro b _ e
@@ -99,7 +110,8 @@ theorem delta_stage {n j : ℕ} (h : j < n) (a : Past j) : delta K ⟨j,a⟩ ∈
   · subst k
     rw [on_row,on_row]
     split <;> simp
-  · simp [off_row K a e]
+  · rw [off_row K a e]
+    exact zero_add _
 
 def family (K : Type) [Field K] := Set.range (delta K)
 
@@ -115,8 +127,7 @@ theorem expanded_row {x : Vec pairs K} (z : Augmented x) (j : ℕ) :
     rw [Pi.single_eq_same]
     funext q
     obtain ⟨b,t⟩ := q
-    simp only [sum_apply,Pi.smul_apply,smul_eq_mul]
-    rw [sum_eq_single b]
+    rw [sum_at_pair, sum_eq_single b]
     · cases t
       · simp [on_row]
       · have u := z j (b,true)
@@ -128,14 +139,14 @@ theorem expanded_row {x : Vec pairs K} (z : Augmented x) (j : ℕ) :
     · simp
   · rw [Pi.single_eq_of_ne e]
     funext t
-    simp [sum_apply,off_row K _ e]
+    simp [off_row K _ e]
 
 theorem covers (K : Type) [Field K] (n : ℕ) :
     stage pairs K n ≤ span K (slice (family K) n) := by
   intro x hx
   have eq : x = ∑ j ∈ range n, Pi.single j (x j) := by
     funext k
-    rw [sum_apply,sum_eq_single k]
+    rw [Finset.sum_apply,sum_eq_single k]
     · rw [Pi.single_eq_same]
     · intro j _ ne
       exact Pi.single_eq_of_ne ne.symm _
